@@ -656,8 +656,9 @@ function selectVenues_03() {
       console.log('点击了场地:', selectedVenue);
     } else {
       console.log('没有找到对应的场地:', timeText);
-      if (MyExtension.refreshCount < 10) {
+      if (MyExtension.refreshCount < 50) {
         MyExtension.refreshCount += 1; // 增加刷新次数
+        // console.log('刷新次数:', MyExtension.refreshCount);
         setTimeout(() => {
           clickFreshButton_01(); // 如果没有找到对应的场地，重新点击刷新按钮
         }, 10);
