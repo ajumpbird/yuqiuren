@@ -418,7 +418,12 @@ function handleScheduledAction() {
 
   // console.log(`将在 ${target.toLocaleString()} 执行任务，等待 ${delay} 毫秒`);
 
-  showToast(`将在 ${target.toLocaleString()} 执行任务，等待 ${delay} 毫秒`);
+  // showToast(`将在 ${target.toLocaleString()} 执行任务，等待 ${delay} 毫秒`);
+  // 提示将在多少分多少秒多少毫秒之后执行
+  const minutes = Math.floor(delay / 60000);
+  const seconds = Math.floor((delay % 60000) / 1000);
+  const milliseconds = delay % 1000;
+  showToast(`将在 ${minutes} 分 ${seconds} 秒 ${milliseconds} 毫秒后执行任务`);
 
   setTimeout(() => {
     handleManualAction(); // 执行你的任务
@@ -656,7 +661,7 @@ function selectVenues_03() {
       console.log('点击了场地:', selectedVenue);
     } else {
       console.log('没有找到对应的场地:', timeText);
-      if (MyExtension.refreshCount < 50) {
+      if (MyExtension.refreshCount < 10) {
         MyExtension.refreshCount += 1; // 增加刷新次数
         // console.log('刷新次数:', MyExtension.refreshCount);
         setTimeout(() => {
