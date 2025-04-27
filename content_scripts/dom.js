@@ -654,14 +654,19 @@ function selectVenues_03() {
     // 根据时间段进行选择
     const venues = getElementByTimeText(timeText);
     // 选中的场地
-    const selectedVenue = venues[MyExtension.venueNo - 1];
+    let venuesIndex = (MyExtension.venueNo - 1) % 5;
+    if (venuesIndex == 0) {
+      venuesIndex += 1;
+    }
+    const selectedVenue = venues[venuesIndex];
 
     if (selectedVenue) {
       selectedVenue.click(); // 点击选中场地
-      console.log('点击了场地:', selectedVenue);
+      console.log('点击了场地:', selectedVenue, '时间段:', timeText, '场地编号:', venuesIndex);
     } else {
-      console.log('没有找到对应的场地:', timeText);
-      if (MyExtension.refreshCount < 10) {
+      console.log('没有找到对应的场地:', timeText, '场地编号:', venuesIndex);
+      if (MyExtension.refreshCount < 30) {
+        MyExtension.venueNo += 1; // 增加场地编号
         MyExtension.refreshCount += 1; // 增加刷新次数
         // console.log('刷新次数:', MyExtension.refreshCount);
         setTimeout(() => {

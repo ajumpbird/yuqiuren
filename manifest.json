@@ -2,7 +2,7 @@
     "manifest_version": 3,
     "name": "羽球人大师",
     "version": "1.0",
-    "description": "手速不快，JavaScript也不快，没关系，羽球人大师来帮你！",
+    "description": "手速不快，长得也不帅，没关系，羽球人大师来帮你！",
     "icons": {
         "16": "icons/icon16.png",
         "48": "icons/icon48.png",
