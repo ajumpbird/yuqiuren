@@ -655,9 +655,9 @@ function selectVenues_03() {
     const venues = getElementByTimeText(timeText);
     // 选中的场地
     let venuesIndex = (MyExtension.venueNo - 1) % 5;
-    if (venuesIndex == 0) {
-      venuesIndex += 1;
-    }
+    // if (venuesIndex == 0) {
+    //   venuesIndex += 1;
+    // }
     const selectedVenue = venues[venuesIndex];
 
     if (selectedVenue) {
@@ -666,7 +666,7 @@ function selectVenues_03() {
     } else {
       console.log('没有找到对应的场地:', timeText, '场地编号:', venuesIndex);
       if (MyExtension.refreshCount < 30) {
-        MyExtension.venueNo += 1; // 增加场地编号
+        // MyExtension.venueNo += 1; // 增加场地编号
         MyExtension.refreshCount += 1; // 增加刷新次数
         // console.log('刷新次数:', MyExtension.refreshCount);
         setTimeout(() => {
